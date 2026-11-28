@@ -1,0 +1,2419 @@
+# STACK TRACKER
+## Product Requirements Document (PRD)
+
+**Product:** Stack Tracker  
+**Document Version:** 1.0  
+**Document Status:** Initial Product Specification  
+**Product Category:** AI-powered Learning & Career Development SaaS  
+**Initial Market:** India  
+**Initial Audience:** Early-career developers and career switchers  
+**Initial Learning Domains:** Software Development and AI Engineering  
+**Business Model:** Freemium B2C SaaS  
+**Primary Platforms:** Responsive Web Application  
+**Future Platforms:** Mobile Application, Institutional and Enterprise SaaS
+
+**Product Tagline:** Learn. Prove. Grow.
+
+---
+
+# 1. Executive Summary
+
+Stack Tracker is an AI-powered personal learning, skill assessment and career development platform designed to help individuals achieve specific professional goals through personalized, structured and measurable learning journeys.
+
+The platform addresses a common problem among technical learners: people have access to enormous amounts of educational content but struggle to determine what to learn, in what order, how to measure their actual understanding and how to translate their learning into career opportunities.
+
+Stack Tracker aims to bring the complete journey into one platform.
+
+Users provide their resume, existing knowledge, target career, available learning time, preferred learning domains and target completion date.
+
+The system analyzes their current skill profile, identifies knowledge gaps, generates a structured learning roadmap and continuously adapts the learning plan based on actual performance.
+
+The platform provides:
+
+- Resume-based skill extraction.
+- Baseline technical assessment.
+- Personalized learning roadmaps.
+- Concept-wise checklists.
+- Daily learning plans.
+- AI-powered mentorship.
+- Daily quizzes and technical assessments.
+- Practical exercises and projects.
+- Adaptive learning and revision.
+- Interview preparation.
+- Skill mastery tracking.
+- Stack Coins and achievement rewards.
+- Paid subscription plans.
+- AI-powered job discovery through Career Radar.
+- Job matching based on skills and preferences.
+- Walk-in drives and hiring opportunity discovery.
+- Application tracking.
+
+The central product objective is not merely to help users complete courses.
+
+**Stack Tracker aims to help users demonstrate actual competency and become better prepared for professional opportunities.**
+
+# 2. Problem Statement
+
+Technical learners commonly face six problems.
+
+## 2.1 Learning confusion
+
+Learners do not know which technologies and concepts they should learn first.
+
+## 2.2 Unstructured learning
+
+Users follow multiple roadmaps, courses, tutorials and documentation sources without a unified learning strategy.
+
+## 2.3 No reliable progress measurement
+
+Most learning trackers measure completed lessons rather than actual understanding.
+
+## 2.4 Lack of consistency
+
+Learners struggle to maintain daily learning habits and complete long-term learning goals.
+
+## 2.5 Interview preparation difficulties
+
+Users often finish learning a technology but cannot confidently answer technical interview questions or solve practical problems.
+
+## 2.6 Disconnect between learning and employment
+
+Learners do not have a structured way to identify relevant job opportunities based on their actual skills and career goals.
+
+# 3. Product Vision
+
+Build an intelligent platform that manages the complete journey from identifying a user's current capabilities to helping them develop, demonstrate and apply their skills.
+
+The product should operate around three fundamental outcomes:
+
+1. LEARN — Understand what to learn and execute a personalized learning journey.
+2. PROVE — Demonstrate knowledge through assessments, exercises and projects.
+3. GROW — Prepare for interviews and discover relevant career opportunities.
+
+# 4. Target Users
+
+## Primary audience
+
+### Persona A: Early-career developer
+
+- Experience: 0–2 years.
+- Wants to improve technical skills.
+- Needs structured learning and interview preparation.
+- Has difficulty maintaining consistency.
+
+### Persona B: Career switcher
+
+- Currently working in another profession.
+- Wants to transition into software development or AI engineering.
+- Needs a realistic learning roadmap.
+- Requires measurable skill development.
+
+### Persona C: College student
+
+- Preparing for technical placements.
+- Needs DSA, programming, development and interview preparation.
+- Wants to identify skill gaps before applying.
+
+## Initial technical career tracks
+
+1. Python Backend Developer.
+2. Full Stack Developer.
+3. AI/ML Engineer.
+
+These are the initial curated learning paths, not the limit of future supported career tracks.
+
+# 5. Product Modules
+
+Stack Tracker will contain eight major functional modules.
+
+1. Authentication and Learner Profile.
+2. Resume Intelligence and Skill Assessment.
+3. Personalized Roadmap Engine.
+4. Learning and AI Mentor Engine.
+5. Assessment and Mastery Engine.
+6. Gamification and Stack Coins.
+7. Subscription and Monetization.
+8. Career Radar and Opportunity Intelligence.
+
+A shared learner profile and progress database will connect all modules.
+
+---
+
+# 6. Functional Requirements
+
+## FR-01: Authentication and User Management
+
+The platform must support:
+
+- Email registration.
+- Email verification.
+- Secure login and logout.
+- Password reset.
+- OAuth login in a future iteration.
+- User profile management.
+- Account deletion.
+- Subscription management.
+- Notification preferences.
+
+### User profile fields
+
+- Full name.
+- Email.
+- Profile image.
+- Country.
+- Preferred location.
+- Current profession.
+- Experience level.
+- Current skills.
+- Target career.
+- Daily learning availability.
+- Preferred learning schedule.
+- Target completion date.
+- Preferred learning language.
+
+### Acceptance criteria
+
+- A user cannot access protected resources without valid authentication.
+- Email verification is required before activating a full account.
+- Users can update their profile without losing historical learning data.
+- Account deletion must follow the data deletion policy.
+- Sensitive user information must not appear in public APIs.
+
+## FR-02: Resume Intelligence
+
+Users must be able to upload their resumes in supported formats.
+
+Initial formats:
+- PDF.
+- DOCX.
+
+The system extracts:
+
+- Education.
+- Employment history.
+- Projects.
+- Technical skills.
+- Programming languages.
+- Frameworks.
+- Databases.
+- Certifications.
+- Experience duration.
+- Existing professional achievements.
+
+The extracted information is presented to the user for confirmation.
+
+### Important business rule
+
+Resume extraction does not establish actual skill proficiency.
+
+A technology mentioned in a resume must be treated as a claimed skill until validated.
+
+### Acceptance criteria
+
+- Resume uploads must be securely stored.
+- Unsupported file types must be rejected.
+- File size limits must be enforced.
+- Extracted skills must be editable.
+- Users must approve the extracted profile before roadmap generation.
+- Parsing failures must produce a recoverable error.
+- Original resume files must follow configurable retention policies.
+
+## FR-03: Baseline Skill Assessment
+
+After resume analysis, the system generates a diagnostic assessment.
+
+Assessment types:
+
+- Multiple-choice questions.
+- Short-answer questions.
+- Coding questions.
+- Scenario-based questions.
+- Practical exercises.
+
+The system determines the learner's initial competency level.
+
+Suggested competency levels:
+
+1. Not Assessed.
+2. Beginner.
+3. Developing.
+4. Intermediate.
+5. Advanced.
+
+### Acceptance criteria
+
+- Assessment questions must correspond to the selected career path.
+- Questions must have defined evaluation criteria.
+- Results must be stored.
+- Assessment scores must influence roadmap personalization.
+- Users must be able to retry assessments according to configured rules.
+
+## FR-04: Personalized Roadmap Engine
+
+The roadmap engine creates a learning structure using:
+
+- Target role.
+- Existing skills.
+- Baseline assessment.
+- Experience.
+- Available daily study hours.
+- Target completion date.
+- Prerequisite relationships.
+- Curated competency requirements.
+
+### Roadmap hierarchy
+
+Career Goal
+→ Learning Domain
+→ Phase
+→ Module
+→ Concept
+→ Learning Resource
+→ Exercise
+→ Assessment
+→ Project
+
+### Example
+
+Career Goal: AI Engineer
+
+Phase 1: Python Foundations
+
+- Variables and data types.
+- Functions.
+- Collections.
+- OOP.
+- Exception handling.
+- Modules and packages.
+- Testing.
+- Git.
+
+Phase 2: Backend Development
+
+- HTTP.
+- REST APIs.
+- FastAPI.
+- PostgreSQL.
+- Redis.
+- Authentication.
+
+Phase 3: Machine Learning
+
+Phase 4: Deep Learning
+
+Phase 5: LLM Fundamentals
+
+Phase 6: RAG and Agentic AI
+
+Phase 7: Production AI
+
+Phase 8: Capstone and Interview Preparation.
+
+### Acceptance criteria
+
+- Roadmaps must be generated from approved career templates and skill dependencies.
+- Prerequisite relationships must be validated.
+- The user must be able to review and approve the roadmap.
+- Users must be able to change their target date.
+- Roadmap changes must preserve historical progress.
+- Every concept must have an identifiable learning objective.
+- Roadmap completion must not automatically establish mastery.
+
+## FR-05: Daily Learning Plan
+
+The system generates daily tasks according to the roadmap.
+
+Every task should contain:
+
+- Task title.
+- Learning objective.
+- Description.
+- Estimated duration.
+- Priority.
+- Related concept.
+- Learning resource.
+- Expected outcome.
+- Completion criteria.
+
+### Daily planner functionality
+
+- View today's tasks.
+- Mark tasks as completed.
+- Reschedule tasks.
+- Skip tasks with a reason.
+- View overdue tasks.
+- View upcoming tasks.
+- Track time spent.
+- Request AI assistance.
+
+### Acceptance criteria
+
+- Total planned study time should respect user availability.
+- Overdue tasks must be visible.
+- Completing a task must update the roadmap.
+- Tasks must not be duplicated accidentally.
+- Rescheduling must not delete historical activity.
+- AI must not silently overwrite an approved roadmap.
+
+## FR-06: AI Mentor
+
+The AI mentor acts as a context-aware learning assistant.
+
+Capabilities:
+
+- Explain technical concepts.
+- Provide code examples.
+- Answer follow-up questions.
+- Explain errors.
+- Generate examples.
+- Compare alternative approaches.
+- Provide practical exercises.
+- Review submitted code.
+- Recommend revisions.
+- Explain quiz mistakes.
+
+### Context available to the mentor
+
+- User's target career.
+- Current roadmap.
+- Current learning phase.
+- Current concept.
+- Previous assessment results.
+- Learning history.
+- Current skill level.
+- Relevant learning materials.
+
+### Acceptance criteria
+
+- The mentor must use the learner's current context.
+- Users must be able to ask questions independently of their current tasks.
+- The mentor must not claim unverified completion.
+- AI-generated code must be clearly identified as suggested output.
+- Usage limits must respect subscription entitlements.
+
+## FR-07: Quiz and Assessment Engine
+
+The system generates assessments for completed learning concepts.
+
+Question types:
+
+- MCQ.
+- Multiple select.
+- True/False.
+- Short answer.
+- Code completion.
+- Coding problem.
+- Scenario-based question.
+- Debugging exercise.
+
+### Quiz configuration
+
+- Difficulty.
+- Topic.
+- Question count.
+- Time limit.
+- Passing threshold.
+- Number of attempts.
+- Evaluation rubric.
+
+### Quiz evaluation
+
+MCQ answers can be evaluated deterministically.
+
+Coding answers should use test cases and sandboxed execution.
+
+Open-ended answers should use structured rubrics and calibrated AI evaluation.
+
+### Acceptance criteria
+
+- Questions must be associated with concepts.
+- Quiz attempts must be saved.
+- Results must include explanations.
+- Repeated attempts must be tracked.
+- Question generation must not repeatedly produce identical questions unnecessarily.
+- Correct answers must not be exposed before submission.
+- Quiz scores must contribute to mastery calculations.
+
+## FR-08: Skill Mastery and Adaptive Learning
+
+The system tracks progress separately from proficiency.
+
+### Three distinct progress measurements
+
+1. Learning progress.
+2. Demonstrated skill mastery.
+3. Career readiness.
+
+### Proposed mastery evidence
+
+- Concept understanding.
+- Quiz performance.
+- Practical exercise results.
+- Project completion.
+- Revision performance.
+- Knowledge retention.
+
+### Proposed initial mastery classification
+
+- Below 40: Requires foundational revision.
+- 40–59: Developing.
+- 60–74: Functional understanding.
+- 75–89: Strong understanding.
+- 90–100: High demonstrated proficiency.
+
+These thresholds are configurable and must be calibrated using assessment data.
+
+### Adaptive learning behavior
+
+If a user repeatedly struggles:
+
+1. Identify the weak prerequisite.
+2. Recommend a simplified explanation.
+3. Generate additional exercises.
+4. Schedule revision.
+5. Reassess.
+6. Update mastery only when sufficient evidence exists.
+
+The engine must not automatically extend every deadline when a user misses a task. It should explain the proposed changes and allow user approval.
+
+## FR-09: Interview Preparation
+
+Users can enter interview preparation mode after learning relevant concepts.
+
+Capabilities:
+
+- Frequently asked technical questions.
+- Concept-specific interview questions.
+- Coding questions.
+- Scenario-based questions.
+- System design questions.
+- Behavioral interview questions.
+- Mock interview sessions.
+- Answer evaluation.
+- Improvement suggestions.
+
+Interview questions should be tagged by:
+
+- Role.
+- Technology.
+- Concept.
+- Difficulty.
+- Interview category.
+- Expected answer competencies.
+
+The system must distinguish commonly encountered question patterns from claims about actual interview frequency unless supported by evidence.
+
+## FR-10: Gamification and Stack Coins
+
+Stack Coins are the platform's internal achievement and subscription-reward currency.
+
+They encourage consistent learning and reward verified progress.
+
+### Coin earning events
+
+Initial proposed reward schedule:
+
+| Activity | Proposed reward |
+|---|---:|
+| Complete daily learning goal | 10 SC |
+| Pass daily quiz | 15 SC |
+| Pass concept assessment | 20 SC |
+| Complete practical project | 100 SC |
+| Complete roadmap phase | 150 SC |
+| Complete interview simulation | 50 SC |
+
+All reward values must be configurable through administration.
+
+### Reward eligibility
+
+A reward must be generated only after a valid event.
+
+Examples:
+
+- A daily goal must satisfy its completion rules.
+- A quiz reward requires a qualifying score.
+- A phase reward requires all mandatory requirements to be satisfied.
+- A project reward requires evidence of completion and evaluation.
+
+### Anti-abuse requirements
+
+- Server-side reward calculations.
+- Duplicate event prevention.
+- Unique reward event identifiers.
+- Daily reward limits.
+- Suspicious activity detection.
+- Transaction history.
+- Reward reversals.
+- Administrative audit history.
+
+### Acceptance criteria
+
+- Every coin transaction must be traceable.
+- Users cannot directly modify their balance.
+- Duplicate events cannot generate duplicate rewards.
+- Redemption must be atomic.
+- A failed redemption must not deduct coins.
+- Reward policies must be versioned.
+
+## FR-11: Stack Coins Reward Store
+
+Users can redeem coins for subscription discounts and free subscription extensions.
+
+### Proposed experimental catalogue
+
+| Reward | Proposed redemption |
+|---|---:|
+| 10% Pro discount | 300 SC |
+| 30% Pro discount | 800 SC |
+| 50% Pro discount | 1,500 SC |
+| 90% Pro discount | 3,000 SC |
+| One free Pro month | 2,500 SC |
+
+These are initial experimental values, not finalized commercial rates.
+
+### Business rules
+
+- Discount vouchers must be generated by the backend.
+- Discounts cannot be stacked unless explicitly allowed.
+- Redemption eligibility must be checked.
+- Free subscription extensions must follow plan eligibility rules.
+- Maximum promotional benefits must be configurable.
+- Expiry must be communicated before coins or vouchers expire.
+- Coins have no cash value and are not transferable.
+- Users cannot redeem rewards for cash.
+
+### Important subscription rule
+
+A discount cannot reduce the payable amount below the configured minimum transaction amount.
+
+A 90% discount is a promotional achievement reward, not a permanent standard subscription price.
+
+## FR-12: Subscription and Trial Management
+
+The platform supports three plans.
+
+### Free
+
+- One active learning roadmap.
+- Basic AI assistance.
+- Limited quizzes.
+- Basic progress tracking.
+- Basic mastery view.
+- Limited daily usage.
+
+### Pro
+
+- Advanced personalized roadmaps.
+- Higher AI mentor limits.
+- Advanced quizzes.
+- Adaptive revision.
+- Detailed skill analytics.
+- Interview preparation.
+- Project guidance.
+- Advanced progress reports.
+
+### Career Plus
+
+Includes Pro features plus:
+
+- Full Career Radar.
+- Personalized job discovery.
+- Skill-to-job matching.
+- Walk-in drive discovery.
+- Internship and graduate opportunity discovery.
+- Job alerts.
+- Job-specific preparation.
+- Application tracking.
+- Advanced career readiness reporting.
+
+**Career Radar's full discovery and matching functionality is exclusive to Career Plus.**
+
+Pro users may see a non-functional preview explaining the Career Plus benefits, but must not receive full personalized job discovery results.
+
+### Proposed pricing hypotheses
+
+| Plan | Experimental monthly price |
+|---|---:|
+| Free | ₹0 |
+| Pro | ₹299–499 |
+| Career Plus | ₹699–999 |
+
+Final prices must be established after validating willingness to pay and infrastructure costs.
+
+### Seven-day free trial
+
+Both Pro and Career Plus receive a seven-day trial.
+
+Rules:
+
+- Trial duration: 7 days.
+- One eligible trial per user/account according to abuse-prevention policy.
+- Trial entitlement must match the selected plan.
+- Career Plus trial includes Career Radar.
+- Pro trial does not include full Career Radar.
+- Trial expiration must automatically downgrade the user to Free if no paid subscription is activated.
+- Trial-ending notifications must be sent.
+- Trial cancellation must be supported.
+- Billing must not begin without explicit payment authorization.
+
+Initial beta recommendation: offer the trial without mandatory card collection.
+
+---
+
+# 7. Career Radar — Job Discovery and Opportunity Intelligence
+
+Career Radar is an exclusive Career Plus module.
+
+Its purpose is to connect users' demonstrated competencies with relevant job opportunities.
+
+## FR-13: Job Preferences
+
+Users configure:
+
+- Target job roles.
+- Preferred locations.
+- Experience range.
+- Expected salary.
+- Employment type.
+- Remote/hybrid/on-site preference.
+- Preferred industries.
+- Relocation preference.
+- Internship or full-time preference.
+
+Initial geographical market: India.
+
+International opportunities will be introduced after the Indian job discovery system is validated.
+
+## FR-14: Opportunity Types
+
+The system supports:
+
+1. Full-time jobs.
+2. Part-time jobs.
+3. Internships.
+4. Fresher openings.
+5. Graduate trainee programs.
+6. Walk-in drives.
+7. Off-campus hiring.
+8. Campus placement drives.
+9. Job fairs.
+10. Remote positions.
+
+## FR-15: Job Discovery
+
+Job sources may include:
+
+- Official employer career pages.
+- Authorized job-board APIs.
+- Licensed job data providers.
+- Partner feeds.
+- Permitted public recruitment announcements.
+
+The platform must respect source terms, API limitations, licensing and applicable privacy requirements.
+
+## FR-16: Job Normalization
+
+Every job record should have:
+
+- Employer name.
+- Job title.
+- Original description.
+- Required skills.
+- Experience range.
+- Location.
+- Salary range.
+- Employment type.
+- Work mode.
+- Posting date.
+- Closing date.
+- Source type.
+- Original source URL.
+- Application URL.
+- Last verified timestamp.
+- Listing status.
+
+## FR-17: Job Matching
+
+The matching engine compares:
+
+- Required skills.
+- Demonstrated user skills.
+- Experience.
+- Location.
+- Work mode.
+- Employment preferences.
+- Eligibility conditions.
+
+### Proposed initial match weighting
+
+| Factor | Weight |
+|---|---:|
+| Skill alignment | 45% |
+| Experience alignment | 20% |
+| Location and work-mode preference | 15% |
+| Employment preference | 10% |
+| Salary preference | 10% |
+
+Weights must be configurable.
+
+Missing or unavailable information must be handled explicitly rather than automatically treated as a match.
+
+The match score must be described as an estimate, not a guarantee of employer selection.
+
+## FR-18: Job Source Verification
+
+Every listing must retain provenance.
+
+Source-quality classification:
+
+- Employer Source.
+- Authorized Job Portal.
+- Other Public Source.
+- Unverified Source.
+
+The system must distinguish source authenticity from vacancy freshness.
+
+A genuine employer website can still contain an expired listing.
+
+### Verification requirements
+
+- Validate the original source URL.
+- Validate the application URL.
+- Record the last verification time.
+- Detect duplicate listings.
+- Detect expired opportunities.
+- Track closing dates.
+- Flag suspicious links.
+- Preserve the original job title and description.
+- Record the source and ingestion method.
+
+Never invent an employer, vacancy, salary, opening date or application URL.
+
+## FR-19: Walk-in Drive Discovery
+
+Walk-in listings require additional fields:
+
+- Company.
+- Role.
+- Date.
+- Start time.
+- End time.
+- Venue.
+- Address.
+- Eligibility.
+- Required documents.
+- Registration requirement.
+- Original source.
+- Application or registration link.
+- Last verified time.
+
+Expired walk-in drives must not be presented as active opportunities.
+
+## FR-20: Job Application Tracker
+
+Users can:
+
+- Save jobs.
+- Mark jobs as applied.
+- Record application dates.
+- Track application statuses.
+- Add interview dates.
+- Record feedback.
+- Add private notes.
+
+Suggested application statuses:
+
+- Saved.
+- Preparing.
+- Applied.
+- Assessment.
+- Interview.
+- Offer.
+- Rejected.
+- Withdrawn.
+- Expired.
+
+The platform does not initially apply for jobs automatically.
+
+## FR-21: Job-Specific Preparation
+
+A user can select a job and request:
+
+"Prepare me for this opportunity."
+
+The AI generates:
+
+- Job requirement analysis.
+- Skill gap report.
+- Technical question set.
+- Coding exercises.
+- Interview simulation.
+- Recommended project work.
+- Personalized revision plan.
+
+The original job description must be preserved as the source for this preparation.
+
+---
+
+# 8. Non-Functional Requirements
+
+## Performance
+
+Initial targets:
+
+- Normal API response: p95 below 500 ms, excluding external integrations and AI inference.
+- Dashboard initial data response: p95 below 1 second under agreed test load.
+- Background jobs must not block normal API requests.
+- AI operations must support asynchronous execution.
+- Job ingestion must operate independently of user-facing requests.
+
+## Reliability
+
+- Database backups.
+- Worker retry policies.
+- Idempotent operations.
+- API error handling.
+- Monitoring.
+- Structured logs.
+- Dead-letter queues for failed background tasks.
+
+## Scalability
+
+The initial system should use a modular monolith with independently scalable background workers.
+
+Microservices should be introduced only when actual workload or team boundaries justify them.
+
+## Accessibility
+
+- Responsive UI.
+- Keyboard navigation.
+- Readable contrast.
+- Screen-reader-compatible controls.
+- Accessible form validation.
+
+---
+
+# 9. Technical Architecture
+
+## Recommended stack
+
+### Frontend
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Recharts or an equivalent charting library.
+
+### Backend
+
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- Alembic.
+- REST APIs.
+
+### Database
+
+- PostgreSQL.
+- pgvector for retrieval-related use cases.
+
+### Cache and background processing
+
+- Redis.
+- Celery or an equivalent job queue.
+- Dedicated worker processes.
+
+### File storage
+
+- S3-compatible object storage.
+- Private resume and report storage.
+- Signed, short-lived download URLs.
+
+### AI infrastructure
+
+- OpenAI-compatible model gateway.
+- Ollama for local development.
+- vLLM for self-hosted inference.
+- Hosted models for selected production workloads.
+- Model-provider abstraction.
+
+### Infrastructure
+
+- Docker.
+- Nginx or equivalent reverse proxy.
+- HTTPS.
+- Prometheus/Grafana or equivalent observability.
+- Centralized error tracking.
+
+## Architecture principle
+
+The application backend owns business logic, persistent data and authorization.
+
+The LLM provides language understanding, content generation, evaluation assistance and recommendations.
+
+The LLM must not directly modify:
+
+- Subscription balances.
+- Coin balances.
+- User permissions.
+- Payment status.
+- Job verification status.
+- Mastery records without validated assessment evidence.
+
+---
+
+# 10. AI Architecture
+
+## AI Engine 1: Resume Intelligence
+
+Input:
+- Resume document.
+- User-provided target role.
+
+Processing:
+1. Extract document text.
+2. Parse structured fields.
+3. Extract technical skills.
+4. Normalize skills against the taxonomy.
+5. Identify experience and project evidence.
+6. Generate structured output.
+7. Ask the user to confirm.
+
+Output:
+- Structured resume profile.
+- Claimed skills.
+- Experience summary.
+- Potential skill gaps.
+
+## AI Engine 2: Skill Gap Engine
+
+Input:
+- User profile.
+- Confirmed skills.
+- Diagnostic results.
+- Target role requirements.
+
+Processing:
+1. Retrieve curated competency requirements.
+2. Compare existing competencies.
+3. Check prerequisite relationships.
+4. Classify missing competencies.
+5. Recommend assessment or learning tasks.
+
+Output:
+- Competency map.
+- Skill gap report.
+- Recommended learning priorities.
+
+## AI Engine 3: Roadmap Generation
+
+Input:
+- Skill gap report.
+- Target completion date.
+- Daily availability.
+- Skill dependency graph.
+
+Processing:
+1. Select required skills.
+2. Resolve prerequisites.
+3. Calculate learning workload.
+4. Allocate phases.
+5. Allocate concepts.
+6. Assign assessments.
+7. Generate daily plan.
+8. Validate schedule.
+9. Request user approval.
+
+Output:
+- Versioned learning roadmap.
+
+## AI Engine 4: Learning Mentor
+
+Input:
+- Learner context.
+- Current concept.
+- Relevant content.
+- Conversation history.
+
+Processing:
+1. Identify user intent.
+2. Retrieve relevant material.
+3. Construct contextual prompt.
+4. Generate explanation.
+5. Validate output format.
+6. Store conversation metadata.
+
+Output:
+- Contextual explanation.
+- Code examples.
+- Exercises.
+- Recommendations.
+
+## AI Engine 5: Assessment Generator
+
+Input:
+- Concept.
+- Learning objectives.
+- Difficulty.
+- Previous question history.
+
+Output:
+- Questions.
+- Correct answers.
+- Explanations.
+- Evaluation rubrics.
+- Test cases where applicable.
+
+All generated questions must undergo structural and answer-key validation.
+
+## AI Engine 6: Mastery Evaluator
+
+Input:
+- Quiz attempts.
+- Coding results.
+- Practical submissions.
+- Project evidence.
+- Revision history.
+
+Output:
+- Updated mastery estimate.
+- Confidence level.
+- Learning recommendations.
+- Revision schedule.
+
+The system must distinguish a low-confidence mastery estimate from a well-supported one.
+
+## AI Engine 7: Career Matching
+
+Input:
+- User's demonstrated competency profile.
+- Job description.
+- Preferences.
+- Eligibility criteria.
+
+Output:
+- Match score.
+- Matched skills.
+- Missing skills.
+- Eligibility warnings.
+- Preparation recommendations.
+
+---
+
+# 11. Database Architecture
+
+Recommended primary database: PostgreSQL.
+
+The following is the proposed logical schema. Physical column types, indexes and migration details will be finalized during implementation.
+
+## A. Identity and user profile
+
+### users
+
+- id UUID PRIMARY KEY
+- email VARCHAR UNIQUE
+- password_hash VARCHAR NULL
+- email_verified BOOLEAN
+- account_status VARCHAR
+- created_at TIMESTAMP
+- updated_at TIMESTAMP
+- deleted_at TIMESTAMP NULL
+
+### user_profiles
+
+- id UUID PRIMARY KEY
+- user_id UUID FK users.id
+- full_name VARCHAR
+- country VARCHAR
+- current_role VARCHAR
+- experience_level VARCHAR
+- target_role_id UUID NULL
+- daily_available_minutes INTEGER
+- target_completion_date DATE NULL
+- preferred_language VARCHAR
+- timezone VARCHAR
+- created_at TIMESTAMP
+- updated_at TIMESTAMP
+
+### user_preferences
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- notification_preferences JSONB
+- learning_preferences JSONB
+- career_preferences JSONB
+- privacy_preferences JSONB
+
+## B. Resume and skills
+
+### resumes
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- storage_key VARCHAR
+- original_filename VARCHAR
+- mime_type VARCHAR
+- file_size BIGINT
+- processing_status VARCHAR
+- extracted_data JSONB
+- retention_expiry TIMESTAMP NULL
+- created_at TIMESTAMP
+
+### skills
+
+- id UUID PRIMARY KEY
+- name VARCHAR
+- slug VARCHAR UNIQUE
+- category VARCHAR
+- description TEXT
+- version VARCHAR
+- active BOOLEAN
+
+### user_skills
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- skill_id UUID FK
+- claimed_level VARCHAR
+- verified_level VARCHAR NULL
+- mastery_score NUMERIC NULL
+- confidence NUMERIC NULL
+- evidence_count INTEGER
+- last_assessed_at TIMESTAMP NULL
+- updated_at TIMESTAMP
+
+### skill_dependencies
+
+- id UUID PRIMARY KEY
+- skill_id UUID FK
+- prerequisite_skill_id UUID FK
+- dependency_strength VARCHAR
+
+## C. Career and roadmap
+
+### career_roles
+
+- id UUID PRIMARY KEY
+- name VARCHAR
+- description TEXT
+- category VARCHAR
+- active BOOLEAN
+
+### role_skill_requirements
+
+- id UUID PRIMARY KEY
+- role_id UUID FK
+- skill_id UUID FK
+- required_level VARCHAR
+- importance VARCHAR
+
+### roadmaps
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- role_id UUID FK
+- version INTEGER
+- title VARCHAR
+- start_date DATE
+- target_date DATE
+- status VARCHAR
+- approved_at TIMESTAMP NULL
+- created_at TIMESTAMP
+
+### roadmap_phases
+
+- id UUID PRIMARY KEY
+- roadmap_id UUID FK
+- title VARCHAR
+- sequence INTEGER
+- description TEXT
+- estimated_minutes INTEGER
+- status VARCHAR
+
+### roadmap_modules
+
+- id UUID PRIMARY KEY
+- phase_id UUID FK
+- title VARCHAR
+- sequence INTEGER
+- status VARCHAR
+
+### roadmap_concepts
+
+- id UUID PRIMARY KEY
+- module_id UUID FK
+- skill_id UUID FK NULL
+- title VARCHAR
+- description TEXT
+- learning_objectives JSONB
+- difficulty VARCHAR
+- estimated_minutes INTEGER
+- mandatory BOOLEAN
+- status VARCHAR
+
+### learning_resources
+
+- id UUID PRIMARY KEY
+- concept_id UUID FK
+- title VARCHAR
+- resource_type VARCHAR
+- source_url TEXT
+- source_name VARCHAR
+- quality_status VARCHAR
+- verified_at TIMESTAMP NULL
+
+## D. Tasks and assessments
+
+### daily_plans
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- roadmap_id UUID FK
+- plan_date DATE
+- planned_minutes INTEGER
+- status VARCHAR
+- version INTEGER
+- created_at TIMESTAMP
+
+### learning_tasks
+
+- id UUID PRIMARY KEY
+- daily_plan_id UUID FK
+- concept_id UUID FK
+- title VARCHAR
+- task_type VARCHAR
+- estimated_minutes INTEGER
+- priority VARCHAR
+- status VARCHAR
+- completed_at TIMESTAMP NULL
+
+### task_events
+
+- id UUID PRIMARY KEY
+- task_id UUID FK
+- user_id UUID FK
+- event_type VARCHAR
+- event_data JSONB
+- created_at TIMESTAMP
+
+### assessments
+
+- id UUID PRIMARY KEY
+- concept_id UUID FK
+- assessment_type VARCHAR
+- difficulty VARCHAR
+- question_count INTEGER
+- passing_score NUMERIC
+- configuration JSONB
+
+### assessment_questions
+
+- id UUID PRIMARY KEY
+- assessment_id UUID FK
+- question_type VARCHAR
+- question_data JSONB
+- answer_key JSONB
+- rubric JSONB
+- difficulty VARCHAR
+
+### assessment_attempts
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- assessment_id UUID FK
+- score NUMERIC
+- passed BOOLEAN
+- evaluation_data JSONB
+- started_at TIMESTAMP
+- completed_at TIMESTAMP
+
+### concept_mastery
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- concept_id UUID FK
+- mastery_score NUMERIC
+- confidence NUMERIC
+- status VARCHAR
+- evidence_summary JSONB
+- last_assessed_at TIMESTAMP
+- next_revision_at TIMESTAMP
+
+## E. AI conversations
+
+### ai_conversations
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- conversation_type VARCHAR
+- context_reference UUID NULL
+- created_at TIMESTAMP
+
+### ai_messages
+
+- id UUID PRIMARY KEY
+- conversation_id UUID FK
+- role VARCHAR
+- content TEXT
+- model_name VARCHAR
+- token_usage JSONB
+- created_at TIMESTAMP
+
+### ai_generation_jobs
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- generation_type VARCHAR
+- input_reference UUID NULL
+- output_reference UUID NULL
+- model_name VARCHAR
+- status VARCHAR
+- error_details JSONB
+- created_at TIMESTAMP
+- completed_at TIMESTAMP NULL
+
+## F. Rewards and subscriptions
+
+### reward_wallets
+
+- id UUID PRIMARY KEY
+- user_id UUID FK UNIQUE
+- balance BIGINT
+- lifetime_earned BIGINT
+- lifetime_redeemed BIGINT
+- updated_at TIMESTAMP
+
+### reward_transactions
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- transaction_type VARCHAR
+- source_type VARCHAR
+- source_id UUID NULL
+- idempotency_key VARCHAR UNIQUE
+- coins BIGINT
+- balance_after BIGINT
+- policy_version VARCHAR
+- metadata JSONB
+- created_at TIMESTAMP
+
+### reward_catalog
+
+- id UUID PRIMARY KEY
+- reward_type VARCHAR
+- name VARCHAR
+- coin_cost BIGINT
+- discount_percentage NUMERIC NULL
+- duration_days INTEGER NULL
+- plan_id UUID NULL
+- maximum_redemptions INTEGER NULL
+- active BOOLEAN
+- starts_at TIMESTAMP
+- expires_at TIMESTAMP NULL
+
+### reward_redemptions
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- reward_id UUID FK
+- transaction_id UUID FK
+- voucher_code VARCHAR UNIQUE
+- status VARCHAR
+- redeemed_at TIMESTAMP
+- applied_at TIMESTAMP NULL
+
+### subscription_plans
+
+- id UUID PRIMARY KEY
+- name VARCHAR
+- plan_code VARCHAR UNIQUE
+- price_minor_units BIGINT
+- currency VARCHAR
+- billing_interval VARCHAR
+- feature_entitlements JSONB
+- active BOOLEAN
+
+### user_subscriptions
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- plan_id UUID FK
+- status VARCHAR
+- started_at TIMESTAMP
+- current_period_start TIMESTAMP NULL
+- current_period_end TIMESTAMP NULL
+- cancelled_at TIMESTAMP NULL
+- provider_subscription_id VARCHAR NULL
+
+### free_trials
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- plan_id UUID FK
+- started_at TIMESTAMP
+- expires_at TIMESTAMP
+- status VARCHAR
+- eligibility_reference VARCHAR
+
+### payment_transactions
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- subscription_id UUID FK
+- provider_payment_id VARCHAR
+- amount_minor_units BIGINT
+- currency VARCHAR
+- payment_status VARCHAR
+- created_at TIMESTAMP
+
+## G. Career Radar
+
+### job_sources
+
+- id UUID PRIMARY KEY
+- source_name VARCHAR
+- source_type VARCHAR
+- base_url TEXT
+- integration_method VARCHAR
+- terms_reference TEXT
+- enabled BOOLEAN
+- last_sync_at TIMESTAMP NULL
+
+### jobs
+
+- id UUID PRIMARY KEY
+- source_id UUID FK
+- external_job_id VARCHAR NULL
+- employer_name VARCHAR
+- title VARCHAR
+- description TEXT
+- location VARCHAR
+- country VARCHAR
+- employment_type VARCHAR
+- work_mode VARCHAR
+- experience_min NUMERIC NULL
+- experience_max NUMERIC NULL
+- salary_min BIGINT NULL
+- salary_max BIGINT NULL
+- currency VARCHAR NULL
+- posting_date TIMESTAMP NULL
+- closing_date TIMESTAMP NULL
+- source_url TEXT
+- application_url TEXT
+- source_authenticity VARCHAR
+- listing_status VARCHAR
+- first_seen_at TIMESTAMP
+- last_seen_at TIMESTAMP
+- last_verified_at TIMESTAMP NULL
+- content_hash VARCHAR
+
+### job_skills
+
+- id UUID PRIMARY KEY
+- job_id UUID FK
+- skill_id UUID FK
+- required_level VARCHAR
+- importance VARCHAR
+
+### user_job_preferences
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- target_roles JSONB
+- locations JSONB
+- experience_range JSONB
+- salary_preferences JSONB
+- work_modes JSONB
+- employment_types JSONB
+
+### job_matches
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- job_id UUID FK
+- match_score NUMERIC
+- match_breakdown JSONB
+- matched_skills JSONB
+- missing_skills JSONB
+- eligibility_warnings JSONB
+- calculated_at TIMESTAMP
+
+### saved_jobs
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- job_id UUID FK
+- saved_at TIMESTAMP
+
+### job_applications
+
+- id UUID PRIMARY KEY
+- user_id UUID FK
+- job_id UUID FK
+- status VARCHAR
+- applied_at TIMESTAMP NULL
+- interview_date TIMESTAMP NULL
+- private_notes TEXT
+- created_at TIMESTAMP
+- updated_at TIMESTAMP
+
+### job_verification_events
+
+- id UUID PRIMARY KEY
+- job_id UUID FK
+- verification_type VARCHAR
+- result VARCHAR
+- checked_url TEXT
+- evidence JSONB
+- checked_at TIMESTAMP
+
+## Database engineering requirements
+
+- Use UUID primary keys.
+- Use foreign keys and database constraints.
+- Add indexes for frequently queried fields.
+- Use JSONB only for flexible structured attributes.
+- Keep transaction and payment records immutable.
+- Use database migrations.
+- Implement soft deletion where historical retention is necessary.
+- Enforce user-level data isolation.
+- Add unique constraints to prevent duplicate reward events and applications.
+- Use UTC for stored timestamps and preserve user timezone preferences.
+
+---
+
+# 12. API Contracts
+
+API base path: `/api/v1`
+
+Authentication: Bearer JWT or an approved OAuth/session mechanism.
+
+All protected endpoints must enforce user ownership and subscription entitlements.
+
+## Authentication
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /auth/register | Create account |
+| POST | /auth/login | Authenticate |
+| POST | /auth/logout | End session |
+| POST | /auth/verify-email | Verify email |
+| POST | /auth/forgot-password | Request reset |
+| POST | /auth/reset-password | Reset password |
+| GET | /users/me | Current user |
+| PATCH | /users/me | Update profile |
+
+## Resume
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /resumes/upload | Upload resume |
+| GET | /resumes/{id} | Get processing status |
+| GET | /resumes/{id}/extraction | Retrieve extracted profile |
+| PATCH | /resumes/{id}/extraction | Confirm or edit extraction |
+
+## Roadmaps
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /roadmaps/generate | Generate roadmap |
+| GET | /roadmaps | List roadmaps |
+| GET | /roadmaps/{id} | Roadmap details |
+| POST | /roadmaps/{id}/approve | Approve roadmap |
+| PATCH | /roadmaps/{id} | Update roadmap |
+| POST | /roadmaps/{id}/replan | Request adaptive replanning |
+
+## Daily learning
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /daily-plans/today | Today's plan |
+| GET | /daily-plans | Historical plans |
+| POST | /tasks/{id}/complete | Complete task |
+| POST | /tasks/{id}/skip | Skip task |
+| POST | /tasks/{id}/reschedule | Reschedule task |
+
+## AI mentor
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /ai/conversations | Create conversation |
+| POST | /ai/conversations/{id}/messages | Send message |
+| GET | /ai/conversations/{id} | Retrieve history |
+
+AI responses should support streaming where appropriate.
+
+## Assessments
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /assessments/generate | Generate assessment |
+| GET | /assessments/{id} | Retrieve assessment |
+| POST | /assessments/{id}/attempts | Start attempt |
+| POST | /attempts/{id}/submit | Submit answers |
+| GET | /attempts/{id}/result | Retrieve result |
+
+## Rewards
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /wallet | Wallet balance |
+| GET | /wallet/transactions | Transaction history |
+| GET | /rewards/catalog | Available rewards |
+| POST | /rewards/{id}/redeem | Redeem reward |
+| GET | /rewards/redemptions | Redemption history |
+
+## Subscriptions
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /subscriptions/plans | Available plans |
+| GET | /subscriptions/current | Current entitlement |
+| POST | /subscriptions/trials | Start eligible trial |
+| POST | /subscriptions/checkout | Create checkout |
+| POST | /subscriptions/cancel | Cancel subscription |
+| POST | /subscriptions/webhooks/{provider} | Payment webhook |
+
+## Career Radar
+
+All full Career Radar endpoints require active Career Plus entitlement, including eligible Career Plus trial access.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /career/preferences | Get preferences |
+| PUT | /career/preferences | Update preferences |
+| GET | /career/jobs | Search matching jobs |
+| GET | /career/jobs/{id} | Job details |
+| GET | /career/walkins | Walk-in opportunities |
+| GET | /career/matches | Personalized matches |
+| POST | /career/jobs/{id}/save | Save job |
+| POST | /career/jobs/{id}/apply-status | Update application status |
+| GET | /career/applications | Application tracker |
+| POST | /career/jobs/{id}/prepare | Generate job preparation plan |
+
+### Standard API error format
+
+All API errors should use a consistent structure:
+
+- error_code
+- message
+- request_id
+- details
+
+Examples:
+
+- AUTHENTICATION_REQUIRED
+- PLAN_UPGRADE_REQUIRED
+- RESOURCE_NOT_FOUND
+- INVALID_REWARD_REDEMPTION
+- INSUFFICIENT_COINS
+- ASSESSMENT_ALREADY_SUBMITTED
+- JOB_LISTING_EXPIRED
+- RATE_LIMIT_EXCEEDED
+
+All state-changing operations must support appropriate idempotency protection.
+
+---
+
+# 13. Rewards Ledger and Transaction Design
+
+Stack Coins must use an auditable ledger.
+
+## Earning transaction
+
+Example:
+
+A user completes a qualifying quiz and earns 15 coins.
+
+1. Quiz evaluation is completed.
+2. Backend validates eligibility.
+3. A unique reward event is generated.
+4. The transaction is inserted.
+5. Wallet balance is updated atomically.
+6. The user receives confirmation.
+
+## Redemption transaction
+
+Example:
+
+A user redeems 800 coins for a 30% Pro discount.
+
+1. Check active reward policy.
+2. Verify available balance.
+3. Check redemption eligibility.
+4. Lock or otherwise serialize the wallet transaction.
+5. Deduct coins.
+6. Create redemption record.
+7. Generate voucher.
+8. Commit the transaction.
+
+The complete operation must be atomic.
+
+## Ledger invariants
+
+- Earning transactions are positive.
+- Redemption transactions are negative.
+- Reversals are separate transactions.
+- Existing transactions are never silently edited.
+- Duplicate events cannot create duplicate rewards.
+- Balance reconciliation must run periodically.
+- Administrative changes must be auditable.
+
+---
+
+# 14. Subscription Economics
+
+## Revenue model
+
+Primary revenue:
+- Pro monthly and annual subscriptions.
+- Career Plus monthly and annual subscriptions.
+
+Future revenue:
+- Institutional subscriptions.
+- College licensing.
+- Corporate upskilling.
+- Training-provider partnerships.
+
+## Core cost components
+
+1. LLM inference.
+2. Embedding generation.
+3. Resume parsing.
+4. File storage.
+5. Database and infrastructure.
+6. Job data provider costs.
+7. Email and notification services.
+8. Payment gateway fees.
+9. Monitoring and support.
+
+## Important unit economics
+
+For each subscription plan, calculate:
+
+Contribution Margin =
+Net Subscription Revenue
+− AI Cost
+− Infrastructure Cost
+− Data Acquisition Cost
+− Payment Processing Cost
+− Variable Support Cost.
+
+Measure:
+
+- AI cost per active user.
+- AI cost per paid user.
+- Average revenue per paid user.
+- Trial conversion.
+- Monthly churn.
+- Customer acquisition cost.
+- Lifetime value.
+- Contribution margin.
+
+## Reward economics
+
+The reward system must have a defined maximum promotional cost.
+
+For each redeemed benefit:
+
+Reward Cost =
+Discounted Revenue Difference
++ Incremental AI Usage Cost
++ Additional Infrastructure Cost.
+
+The 90% discount must be limited by:
+- Redemption quantity.
+- Eligible subscription period.
+- Campaign duration.
+- Minimum transaction amount.
+- Maximum promotional budget.
+
+Free subscription extensions must also have configurable limits.
+
+The rewards catalogue must be controlled by an administrative configuration rather than hardcoded values.
+
+---
+
+# 15. Job Ingestion and Verification Architecture
+
+Career Radar requires a separate ingestion and processing pipeline.
+
+## Pipeline
+
+1. Source discovery.
+2. Source authorization and configuration.
+3. Scheduled ingestion.
+4. Raw listing capture.
+5. Content normalization.
+6. Skill extraction.
+7. Duplicate detection.
+8. Link validation.
+9. Vacancy freshness evaluation.
+10. Database storage.
+11. Personalized matching.
+12. User notification.
+
+## Source integration methods
+
+Priority order:
+
+1. Official employer APIs.
+2. Authorized job-board APIs.
+3. Licensed third-party feeds.
+4. Permitted public listings.
+5. Manual administrative import where needed.
+
+No unauthorized scraping, access-control bypassing or automated applications.
+
+## Duplicate detection
+
+Use:
+
+- External source ID.
+- Employer identifier.
+- Normalized title.
+- Location.
+- Application URL.
+- Content hash.
+
+Potential duplicates should be grouped rather than blindly discarded.
+
+## Verification status
+
+Suggested states:
+
+- NEW.
+- PENDING_VERIFICATION.
+- VERIFIED_SOURCE.
+- ACTIVE_LISTING.
+- STALE.
+- EXPIRED.
+- REMOVED.
+- SUSPICIOUS.
+
+Source authenticity and vacancy status must be stored separately.
+
+## Freshness policy
+
+Suggested initial policy:
+
+- Regular listings: check at least every 24 hours where source access permits.
+- Time-sensitive walk-in drives: check more frequently.
+- Closing-date listings: prioritize revalidation.
+- Failed verification: display the last successful verification date and uncertainty.
+
+These are operational targets, not guarantees that the original employer updates its listing immediately.
+
+---
+
+# 16. Notification Engine
+
+Notification types:
+
+- Daily learning reminder.
+- Overdue learning task.
+- Quiz reminder.
+- Revision reminder.
+- Learning milestone achievement.
+- Stack Coin reward.
+- Reward expiration warning.
+- Trial-ending notification.
+- Subscription payment notification.
+- New job match.
+- Walk-in drive announcement.
+- Application deadline reminder.
+- Interview reminder.
+
+Channels:
+
+- In-app notifications.
+- Email.
+- Web push in a later iteration.
+- Mobile push in a future application.
+
+Users must control notification frequency and channels.
+
+Avoid sending repetitive or irrelevant alerts.
+
+---
+
+# 17. Security and Privacy Requirements
+
+Security is a core product requirement because the platform processes resumes, learning histories and employment preferences.
+
+## Authentication
+
+- Secure password hashing.
+- Short-lived access tokens.
+- Secure refresh-token handling.
+- Login rate limiting.
+- Session revocation.
+- Email verification.
+- Optional MFA in a later release.
+
+## File security
+
+- Private object storage.
+- Signed temporary download URLs.
+- MIME validation.
+- File-size limits.
+- Malware scanning.
+- No public resume URLs.
+- Configurable retention.
+- Deletion support.
+
+## Data protection
+
+- TLS for network communication.
+- Encryption at rest.
+- Secrets management.
+- Restricted administrative access.
+- Database access controls.
+- Audit logs.
+- Backup protection.
+
+## AI security
+
+- Treat uploaded documents as untrusted input.
+- Prevent prompt injection from resume text and external job descriptions.
+- Never execute code directly from model output.
+- Use isolated code execution environments.
+- Apply output validation.
+- Enforce model and token budgets.
+- Prevent cross-user context leakage.
+
+## Payment security
+
+- Do not store raw card information.
+- Use a trusted payment gateway.
+- Verify webhook signatures.
+- Make webhook processing idempotent.
+- Maintain payment audit records.
+
+## Privacy and user rights
+
+- User consent for resume processing.
+- Clear retention policy.
+- User data export.
+- Account deletion.
+- Resume deletion.
+- Notification controls.
+- Transparent AI data-use disclosures.
+
+The final implementation must be reviewed against applicable Indian data protection and consumer protection requirements, including the DPDP framework and relevant rules in force at launch.
+
+---
+
+# 18. Administration Dashboard
+
+An internal administrative console is required.
+
+## User management
+
+- View user status.
+- Manage support requests.
+- Review account flags.
+- Suspend abusive accounts.
+
+## Learning content management
+
+- Create career tracks.
+- Manage skill taxonomy.
+- Manage prerequisites.
+- Review roadmap templates.
+- Approve learning resources.
+- Maintain question banks.
+
+## AI operations
+
+- Model configuration.
+- Token usage.
+- Request logs.
+- Error monitoring.
+- Generation quality review.
+- Cost analysis.
+
+## Rewards management
+
+- Configure coin values.
+- Create reward campaigns.
+- Configure redemption limits.
+- Review suspicious activity.
+- Reverse invalid transactions.
+- View reward liability.
+
+## Subscription management
+
+- Manage plans.
+- Configure trial rules.
+- Manage pricing.
+- Configure entitlements.
+- Review payment failures.
+
+## Career Radar management
+
+- Configure sources.
+- Manage ingestion jobs.
+- Review suspicious listings.
+- Monitor stale jobs.
+- Review source failures.
+- Manage job categories.
+
+All administrative changes must be audited.
+
+---
+
+# 19. Analytics and Product KPIs
+
+## Acquisition
+
+- New registrations.
+- Traffic-to-registration conversion.
+- Referral registrations.
+
+## Activation
+
+- Resume upload completion.
+- Baseline assessment completion.
+- Roadmap approval.
+- First learning task completion.
+
+## Engagement
+
+- Daily active users.
+- Weekly active users.
+- Average learning time.
+- Daily plan completion.
+- AI mentor usage.
+
+## Learning outcomes
+
+- Verified concepts mastered.
+- Assessment improvement.
+- Practical exercise completion.
+- Revision effectiveness.
+- Phase completion.
+
+## Retention
+
+- Day 1 retention.
+- Day 7 retention.
+- Day 30 retention.
+- Weekly learning consistency.
+- Roadmap abandonment.
+
+## Monetization
+
+- Trial activation.
+- Trial-to-paid conversion.
+- Free-to-paid conversion.
+- MRR.
+- ARPPU.
+- Churn.
+- Reward redemption cost.
+
+## Career outcomes
+
+- Relevant opportunities discovered.
+- Job match engagement.
+- Jobs saved.
+- Application clicks.
+- Applications recorded.
+- Interview outcomes.
+- User-reported employment outcomes.
+
+## Initial beta targets
+
+These are internal hypotheses, not market benchmarks.
+
+- 20–30 user interviews.
+- 10–15 concierge beta users.
+- At least 60% onboarding completion.
+- At least 50% first-task completion.
+- At least 30% week-two retention.
+- At least five users willing to pay.
+- Positive assessment-quality feedback.
+
+---
+
+# 20. Product Development Roadmap
+
+## Phase 0: Validation and Product Foundation
+
+Duration: Weeks 1–2.
+
+Deliverables:
+- Product validation interviews.
+- Competency taxonomy.
+- Career-track definitions.
+- PRD approval.
+- Architecture.
+- UI/UX design.
+- Database design.
+- Repository setup.
+
+## Phase 1: User and Resume Intelligence
+
+Duration: Weeks 3–4.
+
+Deliverables:
+- Authentication.
+- User profiles.
+- Resume uploads.
+- Resume parsing.
+- Skill extraction.
+- Baseline assessment.
+- Initial skill-gap report.
+
+## Phase 2: Roadmap and Planning
+
+Duration: Weeks 5–6.
+
+Deliverables:
+- Career templates.
+- Skill dependencies.
+- Roadmap generation.
+- Concept checklist.
+- Daily planning.
+- Roadmap editing.
+- Progress tracking.
+
+## Phase 3: Learning and Assessment
+
+Duration: Weeks 7–8.
+
+Deliverables:
+- AI mentor.
+- Learning resources.
+- Quiz generator.
+- Assessment evaluator.
+- Practical exercises.
+- Mastery engine.
+- Revision scheduling.
+
+## Phase 4: Interview and Gamification
+
+Duration: Weeks 9–10.
+
+Deliverables:
+- Interview preparation.
+- Technical question bank.
+- Mock interview foundation.
+- Stack Coins.
+- Transaction ledger.
+- Reward catalogue.
+- Subscription plans.
+- Seven-day trials.
+
+## Phase 5: Private Beta
+
+Duration: Weeks 11–12.
+
+Deliverables:
+- Notifications.
+- Analytics.
+- Security testing.
+- Performance testing.
+- User feedback.
+- Pricing experiments.
+- Beta release.
+
+## Phase 6: Career Radar
+
+Proposed subsequent release.
+
+Deliverables:
+- Job source integrations.
+- Job ingestion.
+- Job normalization.
+- Verification pipeline.
+- Skill extraction from job descriptions.
+- Job matching.
+- Walk-in discovery.
+- Career Plus entitlements.
+- Application tracking.
+
+## Phase 7: Commercial Launch
+
+Deliverables:
+- Payment gateway integration.
+- Production deployment.
+- Billing workflows.
+- Support system.
+- Monitoring.
+- Subscription reporting.
+- Public launch.
+
+## Phase 8: Expansion
+
+Future possibilities:
+- International job markets.
+- Mobile applications.
+- Voice-based interview preparation.
+- More career tracks.
+- College and corporate plans.
+- Public skill portfolios.
+- Verified project credentials.
+
+---
+
+# 21. MVP Scope and Exclusions
+
+## Must ship in MVP
+
+- Authentication.
+- Resume upload.
+- Skill extraction.
+- Baseline assessment.
+- Personalized roadmap.
+- Concept-wise tasks.
+- Daily learning plan.
+- AI mentor.
+- Quizzes.
+- Basic mastery tracking.
+- Progress dashboard.
+- Basic Stack Coins.
+- Seven-day Pro and Career Plus trial infrastructure.
+- Subscription entitlements.
+
+## Subsequent releases
+
+- Full reward store.
+- Advanced adaptive learning.
+- Advanced interview simulations.
+- Career Radar.
+- Walk-in discovery.
+- Job ingestion and verification.
+- Job application tracking.
+- International job markets.
+
+## Explicitly excluded initially
+
+- Automatic job applications.
+- Guaranteed job placement.
+- Guaranteed interview selection.
+- Cash withdrawal from Stack Coins.
+- User-to-user coin transfers.
+- Open-ended public social networking.
+- Unverified job scraping.
+- Unsupervised AI-generated certifications.
+
+---
+
+# 22. Key Product Risks
+
+| Risk | Mitigation |
+|---|---|
+| Competition | Focus on demonstrated skill and continuous adaptive learning |
+| Poor roadmap quality | Curated skill graph and validation |
+| Incorrect assessments | Rubrics, test datasets and quality evaluation |
+| Low retention | Useful daily plans and achievable goals |
+| Reward abuse | Ledger, idempotency and eligibility controls |
+| High inference costs | Model routing, caching and quotas |
+| Expired jobs | Source provenance and revalidation |
+| Job data restrictions | Licensed sources and permitted integrations |
+| Misleading match scores | Transparent matching breakdown |
+| Resume privacy | Encryption, retention and deletion controls |
+
+---
+
+# 23. Product Acceptance and Launch Gates
+
+A release must not be declared complete merely because its screens are implemented.
+
+## Gate A: Functional
+
+- Required user flows work.
+- Data persists correctly.
+- Error cases are handled.
+- Entitlements are enforced.
+
+## Gate B: AI quality
+
+- Roadmaps pass structural validation.
+- Questions have valid answer keys.
+- Assessments are reproducible and auditable.
+- User context is correctly isolated.
+- AI cost is measurable.
+
+## Gate C: Security
+
+- Authentication tested.
+- Authorization tested.
+- File access protected.
+- Payment webhooks validated.
+- Reward abuse cases tested.
+- User data isolation verified.
+
+## Gate D: Business
+
+- Pricing hypotheses tested.
+- Trial lifecycle tested.
+- Reward economics reviewed.
+- AI infrastructure costs measured.
+- User feedback collected.
+
+## Gate E: Career Radar
+
+- Source terms reviewed.
+- Original source retained.
+- Duplicate detection tested.
+- Expiry behavior tested.
+- Application links validated.
+- Career Plus access enforced.
+
+---
+
+# 24. Founder-Level Strategic Positioning
+
+Stack Tracker should not compete only on the number of roadmaps, quizzes or AI messages it can generate.
+
+Its differentiation should be the connection between learning, measurable competence and real employment opportunities.
+
+The long-term product loop is:
+
+1. Understand the learner.
+2. Identify competency gaps.
+3. Generate a personalized roadmap.
+4. Execute daily learning.
+5. Evaluate knowledge.
+6. Adapt the learning journey.
+7. Reward verified achievements.
+8. Prepare for interviews.
+9. Discover relevant jobs.
+10. Continue developing skills based on market requirements.
+
+The product should continuously connect the learner's progress with evolving career requirements.
+
+## Final Product Positioning
+
+**Stack Tracker — Your AI-powered companion from learning a skill to proving you have mastered it and finding where to apply it.**
+
+Core promise:
+
+LEARN → PROVE → GROW
+
+The platform should measure success not by how many checklists users complete, but by how much their actual capability improves and how effectively they can use those capabilities in their careers.
+
+---
+
+# 25. Open Decisions Before Production
+
+The following are proposed defaults that require founder approval or validation during implementation:
+
+1. Final Pro and Career Plus pricing.
+2. Final Stack Coin earning and redemption exchange rates.
+3. Coin expiry and promotional liability policy.
+4. Payment gateway selection.
+5. Job-data provider agreements.
+6. Final model providers and inference budget.
+7. Final assessment scoring calibration.
+8. Resume retention period.
+9. Notification frequency.
+10. Production infrastructure and deployment budget.
+
+These should be maintained as versioned product and operational decisions rather than embedded permanently in application code.
+
+**End of PRD — Stack Tracker v1.0**
